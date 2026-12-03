@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Franchise Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#FAFAFA;--surface:#fff;--ink:#0F172A;--mut:#64748B;--line:#E5E7EB;--line2:#D5DAE3;--acc:#4F46E5;--acc2:#4338CA;--acc-soft:#EEF2FF;--accink:#fff;--ok:#047857;--ok-soft:#ECFDF5;--bad:#B42318;--bad-soft:#FEF3F2;--shadow:0 1px 2px rgba(15,23,42,.04),0 8px 30px rgba(15,23,42,.05);--r:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.nav{position:sticky;top:0;z-index:40;background:rgba(250,250,250,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--acc);display:grid;place-items:center;flex:none}
+.nav-links{display:flex;gap:24px;font-size:14px;margin-left:8px}.nav-links a{color:#475569;text-decoration:none}.nav-links a:hover{color:var(--ink)}
+.chip{margin-left:auto;display:inline-flex;gap:7px;align-items:center;font-size:12.5px;color:var(--mut);border:1px solid var(--line);background:var(--surface);padding:5px 11px;border-radius:999px}
+.hero{max-width:1120px;margin:0 auto;padding:44px 16px 8px}
+.hero h1{margin:0;font-size:34px;line-height:1.15;letter-spacing:-.025em;font-weight:700;max-width:640px}
+.hero p{margin:12px 0 0;color:#475569;font-size:16px;max-width:560px}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 72px}
+.steps{display:flex;gap:10px;margin:0 0 16px;padding:0;list-style:none;flex-wrap:wrap}
+.steps li{flex:1 1 200px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 14px;display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:500;color:#334155}
+.steps b{width:22px;height:22px;border-radius:6px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-size:12px;flex:none}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.sh{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.sh .n{width:28px;height:28px;border-radius:8px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+h2{font-size:18px;margin:0;font-weight:600;letter-spacing:-.01em}.sh p{margin:2px 0 0;color:var(--mut);font-size:14px}
+h3{font-size:15px;font-weight:600;margin:30px 0 10px}
+p.s,.help{color:var(--mut);font-size:13.5px;margin:0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-size:13px;font-weight:500;color:#334155;margin-bottom:6px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical;min-height:110px;font-size:13.5px}
+select{width:auto;min-width:190px}
+input:hover,textarea:hover,select:hover{border-color:#CBD5E1}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+button:focus-visible,summary:focus-visible,.pcard:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.f{position:relative;border:1px dashed #CBD5E1;border-radius:10px;padding:14px;background:var(--bg);transition:border-color .15s,background .15s}
+.f:hover{border-color:var(--acc);background:var(--acc-soft)}
+.f label{margin-bottom:10px;padding-right:26px;font-weight:600;color:var(--ink)}
+.f input[type=file]{width:100%;font-size:13px;color:var(--mut);padding:0;border:0;background:none;box-shadow:none}
+.f input[type=file]::file-selector-button{margin-right:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:7px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.f input[type=file]::file-selector-button:hover{border-color:#CBD5E1;background:#F8FAFC}
+.f.ok{border:1px solid #A7F3D0;background:var(--ok-soft)}
+.f.ok::after{content:"\2713";position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700}
+.note{display:flex;gap:10px;background:var(--acc-soft);border-radius:10px;padding:12px 14px;margin-top:16px;font-size:13.5px;color:#334155}
+.note svg{flex:none;margin-top:2px;color:var(--acc)}
+button{background:var(--acc);color:var(--accink);border:1px solid var(--acc);border-radius:8px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.12);transition:background .15s,border-color .15s,transform .1s}
+button:hover{background:var(--acc2);border-color:var(--acc2)}button:active{transform:translateY(1px)}
+button.o{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}button.o:hover{background:#F8FAFC;border-color:#CBD5E1}
+button:disabled{opacity:.55;cursor:wait}
+#go{padding:11px 22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#err{color:var(--bad);font-weight:500;margin-top:14px;white-space:pre-wrap;border-radius:8px;font-size:14px}
+#err:not(:empty){padding:11px 14px;background:var(--bad-soft);border:1px solid #FECDCA}
+details{margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+summary{cursor:pointer;font-weight:500;padding:12px 16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:20px;color:var(--mut);line-height:1}
+details[open]>summary::after{content:"\2212"}
+.dbody{padding:0 16px 16px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.panel h4{margin:0 0 2px;font-size:14px;font-weight:600}.panel .help{margin-bottom:12px}
+.w{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px 10px;text-align:center}
+tr>*:last-child{border-right:0}tr:last-child>*{border-bottom:0}
+th{background:#F8FAFC;font-weight:600;color:#334155;position:sticky;top:0;white-space:nowrap}
+td.n{text-align:left;white-space:nowrap;font-weight:500}
+tr.top td.n,tr.top td:first-child{background:#d5f0da;color:#0f2a17;font-weight:700}tr.bottom td.n,tr.bottom td:first-child{background:#fadbd8;color:#3a0f0b;font-weight:700}
+td.c{color:#111;font-weight:600}
+small{color:var(--mut);font-size:12.5px;font-weight:400}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin:0 0 10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.shot{max-width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}.ctl label{margin:0 0 4px}.ctl>div{display:flex;flex-direction:column}
+#sum{background:var(--acc-soft);border-radius:10px;padding:13px 16px;margin:0 0 18px;color:#334155;font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 16px 40px}
+@media(max-width:760px){.nav-links{display:none}.hero h1{font-size:26px}.hero{padding-top:30px}.chip{display:none}section.card{padding:18px}select{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+[hidden]{display:none!important}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.pcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);transition:.15s;color:var(--ink)}
+.pcard:hover{border-color:#CBD5E1;background:#F8FAFC}
+.pcard:focus-visible{outline:3px solid color-mix(in srgb,var(--acc2) 45%,transparent);outline-offset:2px}
+.pcard.add{border-style:dashed;color:var(--acc);background:var(--bg)}
+.av{width:46px;height:46px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none;letter-spacing:.02em}
+.pcard.add .av{background:var(--acc-soft);color:var(--acc);font-size:22px}
+.pname{font-weight:600;font-size:15px;line-height:1.3}
+.badge{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}.badge.todo{background:#FFFAEB;color:#B54708}
+
+.cont{display:flex;align-items:center;gap:14px;background:var(--acc-soft);border-radius:12px;padding:14px 16px;margin-top:14px;flex-wrap:wrap}
+.cont .pname{flex:1;min-width:160px}
+.pbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px}
+.pbar .who{flex:1;min-width:200px}.pbar .who small{display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips button{padding:6px 12px;font-size:13px}
+.pfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;width:min(680px,94vw);max-height:92vh;background:var(--surface);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,16,30,.55)}
+.dh{padding:20px 24px 4px}.dh h2{margin-bottom:2px}
+.db{padding:12px 24px;overflow:auto;max-height:64vh;display:grid;gap:14px}
+.df{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center;padding:16px 24px;border-top:1px solid var(--line);background:var(--bg);border-radius:0 0 16px 16px}
+.df .sp{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap}
+button.d{background:var(--surface);color:var(--bad);border-color:var(--line2)}button.d:hover{background:var(--bad-soft);border-color:var(--bad);box-shadow:none}
+.hint{font-size:12.5px;color:var(--mut);margin-top:5px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+#pf_err{color:var(--bad);font-size:13.5px;font-weight:600}
+#found{margin-bottom:16px}
+</style></head><body>
+<header class="nav"><div class="nav-in">
+<a class="brand" href="#" onclick="return false"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>Franchise Leaderboard</a>
+<nav class="nav-links" id="navl" hidden aria-label="Sections"><a href="#s1">Files</a><a href="#s2">Settings</a><a href="#out">Results</a></nav>
+<span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Runs in your browser. Nothing is uploaded.</span>
+</div></header>
+<section class="hero"><h1>Daily franchise performance, ready to send.</h1><p>Add tonight&rsquo;s Excel reports and get the ranked leaderboard, the franchisee mails and the WhatsApp reports in a few clicks.</p></section>
+<main>
+
+<section id="picker" class="card">
+<div class="sh"><span class="n">&#128100;</span><div><h2>Who are you?</h2><p>Click your name below. Your email details, signature and franchises will load automatically.</p></div></div>
+<div class="cont" id="cont" hidden><span class="pname" id="contname"></span><button id="contbtn">Continue</button></div>
+<div style="margin-top:16px"><label for="psearch">Search your name</label><input id="psearch" type="text" placeholder="Type to filter profiles&hellip;" autocomplete="off"></div>
+<div class="pgrid" id="pgrid"></div>
+<div class="pfoot"><span class="help">If your name says &ldquo;Add your details&rdquo;, open it and fill in your email address and your franchisees&rsquo; emails once. After that it will say &ldquo;Ready&rdquo;. Not in the list? Choose <b>Guest</b> (no saved details).</span>
+<span style="margin-left:auto" class="row"><button class="o" id="pexp">Save all profiles to a file</button><label class="o" for="pimp" style="margin:0;display:inline-block;cursor:pointer;border:1px solid var(--line2);border-radius:10px;padding:10px 18px;color:var(--acc);font-weight:600;background:var(--surface)">Load profiles from a file</label><input id="pimp" type="file" accept=".json" hidden></span></div>
+</section>
+
+<div id="app" hidden>
+<section class="card pbar"><span class="av" id="pbav"></span>
+<div class="who"><div class="pname" id="pbname"></div><small id="pbmail"></small></div>
+<button class="o" id="pbedit">Edit profile</button><button class="o" id="pbswitch">Switch profile</button></section>
+<div class="note" id="todo" style="margin:-4px 0 18px" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>Your profile is missing your email address or your franchisees&rsquo; email addresses. <button class="o" id="todobtn" style="padding:4px 12px;margin-left:6px">Complete my profile</button></div></div>
+
+<ol class="steps"><li><b>1</b>Upload Excel reports</li><li><b>2</b>Check email details</li><li><b>3</b>Build &amp; download</li></ol>
+
+<section class="card" id="s1"><div class="sh"><span class="n">1</span><div><h2>Upload your Excel reports</h2><p>Click &ldquo;Choose file&rdquo; under each report you have today. You don&rsquo;t need all of them &mdash; skip any you don&rsquo;t have.</p></div></div>
+<div class="g" id="files"></div>
+<div class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>You can upload any one or more files. A file you skip is left out and the remaining weights are rescaled to 100. The call closure tracker needs the Soft closure file.</div></div></section>
+
+<section class="card" id="s2"><div class="sh"><span class="n">2</span><div><h2>Email details</h2><p>These are filled in from your profile. You can change them here for today only. To save changes permanently, click <b>Edit profile</b> at the top.</p></div></div>
+<div class="g">
+<div><label for="top">How many top performers to praise?</label><input id="top" type="number" value="3" min="0"><div class="hint">Number of best franchises named in the mail (e.g. 3)</div></div>
+<div><label for="bot">How many bottom performers to warn?</label><input id="bot" type="number" value="3" min="0"><div class="hint">Number of weakest franchises named in the mail (e.g. 3)</div></div>
+<div><label for="from">Your email address (From)</label><input id="from" type="text" placeholder="yourname@ifbglobal.com"><div class="hint">The mail will be sent from this address</div></div>
+<div><label for="cc">CC email addresses <small>(optional)</small></label><input id="cc" type="text" placeholder="boss@example.com, manager@example.com"><div class="hint">People who get a copy. Separate with commas</div></div></div>
+<details><summary>Franchisee email addresses (who the mail is sent to) <small id="em_n">&nbsp;</small></summary><div class="dbody">
+<p class="help" style="margin-bottom:10px">Paste the email addresses of YOUR franchisees here. Any format works: commas, one per line, or copied from Outlook. The mail is sent to every address in this box, so don&rsquo;t add other executives&rsquo; franchisees.</p>
+<textarea id="em" rows="5" aria-label="Franchisee email addresses"></textarea></div></details>
+<div class="row" style="margin-top:22px"><button id="go">Build leaderboard</button><span class="help">Click this after uploading your files. Results will appear below.</span></div><div id="err" role="alert"></div></section>
+
+<section id="out" class="card" hidden><div class="sh"><span class="n">3</span><div><h2>Results &mdash; download what you need</h2><p>Your email, images and reports are ready. You can also read the tables further down.</p></div></div>
+<p id="sum"></p>
+<div class="note" id="found" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>These executives appear in the reports but don&rsquo;t have a profile yet.<div class="chips" id="foundchips"></div></div></div>
+
+<div class="panel"><h4>Email to your franchisees</h4><p class="help">Downloads an email draft with the ranking pictures attached. Open the file, check it in Outlook or Mail, then press Send. It covers only your franchisees.</p>
+<div class="row"><button id="dm2">Download email draft</button></div></div>
+
+<div class="panel"><h4>Pictures &amp; Excel to share</h4><p class="help">Ready-made pictures of the ranking and the numbers behind it, for WhatsApp or other sharing.</p>
+<div class="row"><button id="dpng" class="o">Ranking picture</button><button id="ddata" class="o">Numbers picture</button><button id="dxls" class="o">Numbers in Excel</button><button id="dsc" class="o">Soft closure days picture</button></div></div>
+
+<div class="panel"><h4>More reports (for WhatsApp &amp; tracking)</h4><p class="help">First choose the executive and, if you want just one, the franchisee. Then click a report.</p>
+<div class="ctl"><div><label for="exsel">Choose executive</label><select id="exsel"></select></div><div><label for="frsel">Choose franchisee</label><select id="frsel"></select></div></div>
+<div class="row"><button id="dtech" class="o">Technician-wise report</button><button id="dcon" class="o">Service contract report</button><button id="dtrk" class="o">Call closure tracker (Excel)</button></div></div>
+
+<h3>Leaderboard <small>(green = best, red = weakest)</small></h3>
+<div class="legend"><span><i style="background:#d5f0da"></i>Top performers</span><span><i style="background:#fadbd8"></i>Bottom performers</span></div>
+<div class="w"><table id="tb"></table></div>
+
+<h3 id="sch"></h3><div class="w"><table id="sb"></table></div>
+
+<h3>Closure ageing report <small>(how old the pending calls are)</small></h3>
+<div class="ctl"><div><label for="agesel">Choose executive</label><select id="agesel"></select></div><button id="dage">Download image</button></div>
+<small id="anote"></small><div class="w" style="margin-top:8px"><img id="ap" class="shot" alt="Closure ageing report"></div>
+
+<h3>Technician-wise report <small>(calls handled by each technician)</small></h3><img id="tp" class="shot" alt="Technician report">
+<div id="cwrap" hidden><h3>Service contract report</h3><img id="cp" class="shot" alt="Service contract report"></div>
+</section>
+</div>
+</main>
+
+<dialog id="pdlg"><form id="pform" method="dialog" novalidate>
+<div class="dh"><h2 id="pdt">Edit profile</h2><p class="help">Fill this in once. It is saved in this browser only and is used just to prepare your emails.</p></div>
+<div class="db">
+<div class="two"><div><label for="pf_name">Your full name</label><input id="pf_name" type="text" autocomplete="off"></div>
+<div><label for="pf_match">Your name as written in the Excel files <small>(optional)</small></label><input id="pf_match" type="text" autocomplete="off"><div class="hint">Fill only if the Excel files spell your name differently from above. Otherwise leave empty.</div></div></div>
+<div class="two"><div><label for="pf_from">Your email address (From)</label><input id="pf_from" type="text" placeholder="name@ifbglobal.com"></div>
+<div><label for="pf_cc">CC email addresses <small>(optional)</small></label><input id="pf_cc" type="text" placeholder="boss@example.com, manager@example.com"><div class="hint">People who get a copy. Separate with commas.</div></div></div>
+<div class="two"><div><label for="pf_top">How many top performers to praise?</label><input id="pf_top" type="number" min="0"><div class="hint">e.g. 3</div></div>
+<div><label for="pf_bot">How many bottom performers to warn?</label><input id="pf_bot" type="number" min="0"><div class="hint">e.g. 3</div></div></div>
+<div><label for="pf_em">Email addresses of your franchisees</label><textarea id="pf_em" rows="4" placeholder="Paste in any format: commas, one per line, or copied from Outlook"></textarea><div class="hint">The daily mail is sent to these addresses. Only add your own franchisees.</div></div>
+<div><label for="pf_ch">Names of your franchises <small>(optional, one per line)</small></label><textarea id="pf_ch" rows="4" placeholder="Leave empty and the page will find your franchises from your name in the Excel files"></textarea><div class="hint">Spelling must match the Excel files. Capital letters and spaces don&rsquo;t matter.</div></div>
+<div><label for="pf_sig">Your email signature (shown at the end of the mail)</label><textarea id="pf_sig" rows="4" placeholder="Regards,&#10;Your Name&#10;IFB Industries Ltd."></textarea><div class="hint">Your first two lines (name and designation) appear in bold. Links and email addresses become clickable.</div></div>
+<div id="pf_err" role="alert"></div></div>
+<div class="df"><span class="sp"><button type="button" class="o" id="pf_exp">Save profile to a file</button><button type="button" class="d" id="pf_reset" hidden>Reset to default</button><button type="button" class="d" id="pf_del" hidden>Delete</button></span>
+<button type="button" class="o" id="pf_cancel">Cancel</button><button type="submit">Save profile</button></div>
+</form></dialog>
+<footer>Franchise Leaderboard &middot; IFB Industries Ltd.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const W={pending:25,close:20,css_score:10,amc:20,mandatory:15};
+const LB={pending:'Pending',mandatory:'Mandatory',close:'Pending vs Closure',css_score:'CSS Score MTD',amc:'AMC MTD'};
+const ORDER=['pending','mandatory','close','css_score','amc'];
+const EXC=['Darma Raju E','Dharmaraju','Darmaraju','Dantuluri Jayanth Varma','Jayanth','UNASSIGNED','(no executive)'];
+const XT=['COURTESY VISIT','DEALER DEFECTIVE REQUEST','MANDATORY CALLS','MANDATORY CALL'];
+const XR=['request soft closure verification','cancellation request verification'];
+const XS=['COURTESY VISIT','MANDATORY CALLS','MANDATORY CALL'];
+const AMCT=['amc','labour amc'],HFLOOR=80,MINR=10,CAP=.9;
+const FILES=[['pending','Pending calls report','DAYS OLD','Excel list of calls not yet closed. Needs a column named \u201cDAYS OLD\u201d.'],['mandatory','Mandatory appointments report','Visit Status','Excel list of appointments that must be visited. Needs a column named \u201cVisit Status\u201d.'],['soft','Soft closure report (all statuses)','Soft Closure Date','Excel list of calls closed, with dates. Needs a column named \u201cSoft Closure Date\u201d.'],['css','Customer feedback report (CSS)','FeedBack','Excel list of customer ratings (HAPPY / NOT HAPPY). Needs a column named \u201cFeedBack\u201d.'],['amc','AMC report','Franchisee ID','Excel list of AMC (annual maintenance contract) sales. Needs a column named \u201cFranchisee ID\u201d.'],['contract','Service contract report (optional)','Icrno','Optional. Excel list of service contracts. Needs a column named \u201cIcrno\u201d.']];
+let EXN='',MATCH='',IGN='Cool Touch, Sri Ganesh, MSS, Ram Sai, Raam Sai';
+const $=id=>document.getElementById(id);let R=null,IMG=null,XL=null,SIMG=null,DIMG=null,TIMG=null,CIMG=null;
+FILES.forEach(([k,t,c,h])=>{$('files').insertAdjacentHTML('beforeend',`<div class="f" id="f_${k}"><label for="i_${k}">${t}</label><div class="hint" style="margin:-4px 0 8px">${h}</div><input id="i_${k}" type="file" accept=".xlsx,.xls"></div>`);
+$('i_'+k).onchange=e=>$('f_'+k).classList.toggle('ok',!!e.target.files[0])});
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const excl=n=>{const k=norm(n);return EXC.some(e=>{const b=norm(e);return b&&(k===b||(b.length>=6&&k.includes(b))||(k.length>=6&&b.includes(k)))})};
+const code=v=>String(v).trim().replace(/\.0$/,'');
+const title=s=>String(s).toLowerCase().replace(/(^|[\s(.-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+async function rows(k,key){const f=$('i_'+k).files[0];if(!f)return null;
+ const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+ const a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});
+ const h=a.findIndex((r,i)=>i<10&&r.map(x=>String(x).trim()).includes(key));
+ if(h<0)throw Error(`"${f.name}" does not look like the ${FILES.find(x=>x[0]==k)[1]} file (column "${key}" not found).`);
+ const c=a[h].map(x=>String(x).trim());
+ const out=a.slice(h+1).filter(r=>r.some(x=>x!=='')).map(r=>Object.fromEntries(c.map((n,i)=>[n,String(r[i]??'').trim()])));out.meta=a.slice(0,h).flat().join(' ');return out}
+const dk=s=>{s=String(s||'').trim();let m,y;
+ if(m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})/)){y=+m[3];return(y<100?y+2000:y)*10000+ +m[2]*100+ +m[1]}
+ if(m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/)){y=+m[3];return(y<100?y+2000:y)*10000+ +m[1]*100+ +m[2]}
+ if(m=s.match(/^(\d{4})-(\d{2})-(\d{2})/))return +m[1]*10000+ +m[2]*100+ +m[3];
+ return 0};
+const dd=k=>Date.UTC(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100)/864e5;
+const dshow=k=>String(k%100).padStart(2,'0')+'/'+String(Math.floor(k/100)%100).padStart(2,'0')+'/'+Math.floor(k/10000);
+const mx=(a,f)=>a.reduce((m,r)=>Math.max(m,f(r)),0);
+const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,l=Math.floor(i);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(i-l)};
+const hib=a=>{let c=q(a,CAP);if(c<=0)c=Math.max(...a);return a.map(v=>c<=0?0:Math.min(100,100*v/c))};
+const lib=a=>{const m=Math.max(...a);return a.map(v=>m===0?100:100*(1-v/m))};
+
+async function build(){
+ const TD=new Set(),D={};const IG=IGN.split(',').map(x=>x.trim()).filter(Boolean).map(x=>norm(x).length<=3?(n=>new RegExp('(^|[^a-z0-9])'+x.replace(/[^a-z0-9]/gi,'')+'($|[^a-z0-9])','i').test(n)):(n=>norm(n).includes(norm(x)))),XFC=new Set();
+ const tk=(d,n)=>{const nm=String(n||'').replace(/[\s.]+$/,'').replace(/\s+/g,' ').trim()||'Not assigned';return((d.tech??={})[norm(nm)]??={n:title(nm),code:'',days:{},pend:0,cl:0,cn:0,ch:0,cx:0,ok:0,tn:0,th:0,tx:0,to:0})};
+ const ent=(c,n)=>{c=code(c);if(!c||XFC.has(c))return null;if(n&&IG.some(f=>f(n))){XFC.add(c);delete D[c];return null}return D[c]??=({c,name:n?title(n):'Franchise '+c,pend:0,oldest:0,mt:0,mc:0,soft:0,oth:0,cn:0,ch:0,cx:0,amc:0,amcv:0,clm:0,p0:0,p1:0,p2:0,g3:0,g4:0})};
+ const [P,M,S,C,A,Z]=await Promise.all(FILES.map(([k,,key])=>rows(k,key)));
+ if(!P&&!M&&!S&&!C&&!A&&!Z)throw Error('Choose at least one Excel file.');
+ const TCS=S&&S.length?Object.keys(S[0]).find(h=>/^(tech(nician)?|engineer)\s*(code|id|no\.?|number)$/i.test(h.trim())):null;
+ const lastS=S?mx(S,r=>dk(r['Soft Closure Date'])):0;
+ const pe=P?(P.meta.match(/-\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]:'';
+ const RK=Math.max(lastS,dk(pe),A?mx(A,r=>dk(r['Posting Date'])):0,C?mx(C,r=>dk(r['FeedBack Date']||r['Closed Date'])):0);
+ if(!RK)throw Error('Could not work out the report date. Enter it in Report date.');
+ const inMTD=k=>k>0; // use every dated row in the uploaded files, no month matching
+ const V={};const vote=(c,n)=>{c=code(c);n=String(n||'').trim();if(!c||!n||excl(n))return;const k=norm(n);((V[c]??={})[k]??={n,c:0}).c++};
+ const has={pending:!!P,mandatory:!!M,soft:!!S,css:!!C,amc:!!A,close:!!P&&!!S};
+ let seen=new Set();
+ for(const r of P||[]){const t=r['Ticket No'];if(seen.has(t))continue;seen.add(t);
+  const ex=r['Service Executive Name']||'UNASSIGNED';if(excl(ex))continue;const d=ent(r.FrCode,r['Franchise Name']);if(!d)continue;
+  if(XT.includes(r['Call Type'].toUpperCase())||XR.includes(r['Pending Reason'].toLowerCase()))continue;
+  d.pend++;{const dy=+r['DAYS OLD']||0;if(dy===0)d.p0++;else if(dy===1)d.p1++;else if(dy===2)d.p2++;if(dy>3)d.g3++;if(dy>4)d.g4++}tk(d,r['Technician Name']).pend++;vote(r.FrCode,ex);d.oldest=Math.max(d.oldest,+r['DAYS OLD']||0)}
+ if(M){seen=new Set();for(const r of M){const t=r.Ticket;if(!t||seen.has(t))continue;seen.add(t);const d=ent(r['Franchise Code'],r['Franchise Name']);if(!d)continue;d.mt++;if(r['Ticket Status'].toLowerCase()==='closed')d.mc++}}
+ if(S){seen=new Set();for(const r of S){const t=r['Ticket No'];if(seen.has(t))continue;seen.add(t);const d=ent(r.FrCode,r['Franchise Name']);if(!d)continue;
+  vote(r.FrCode,r['Branch Exe Name']);if(XS.includes(r['Call Type'].toUpperCase()))continue;(r.Status.toLowerCase().includes('soft')?d.soft++:d.oth++);{const tc=tk(d,r['Technician Name']);tc.cl++;const sk=dk(r['Soft Closure Date']);if(sk){tc.days[sk]=(tc.days[sk]||0)+1;TD.add(sk)}if(inMTD(sk))d.clm++;if(TCS&&r[TCS]&&!tc.code)tc.code=code(r[TCS])}}}
+ if(C){seen=new Set();for(const r of C){const t=r.TicketNo;if(!r.FeedBack||seen.has(t))continue;seen.add(t);if(!inMTD(dk(r['FeedBack Date']||r['Closed Date'])))continue;const d=ent(r.Franchise,r.FrName);if(!d)continue;vote(r.Franchise,r['Branch Exe Name']);
+  if(r.Status.toLowerCase().includes('cancel'))continue;d.cn++;const fb=r.FeedBack.toUpperCase().trim();if(fb==='HAPPY')d.ch++;else if(fb==='NOT HAPPY')d.cx++;const tc=tk(d,r['Technician Name']);tc.cn++;if(fb==='HAPPY')tc.ch++;else if(fb==='NOT HAPPY')tc.cx++;else if(fb==='OK')tc.ok++;if(dk(r['FeedBack Date']||r['Closed Date'])===RK){tc.tn++;if(fb==='HAPPY')tc.th++;else if(fb==='NOT HAPPY')tc.tx++;else if(fb==='OK')tc.to++}}}
+ if(A){seen=new Set();for(const r of A){const t=r['Service Contract ID'];if(seen.has(t))continue;seen.add(t);if(!inMTD(dk(r['Posting Date'])))continue;
+  const d=ent(r['Franchisee ID'],String(r['Franchise Name']).replace(/\s+\d{5,6}\b.*$/,''));if(!d)continue;
+  if(r.Status.toLowerCase()==='submit'&&AMCT.includes(r['Contract Type'].toLowerCase())){d.amc++;d.amcv+=+r['Net Value']||0}}}
+ let CT=null;
+ if(Z){const sn=new Set(),m={};for(const r of Z){const ic=String(r.Icrno||'').trim();if(!ic||sn.has(ic))continue;sn.add(ic);const c=code(r.Frcode);if(!c)continue;
+   const e=m[c]??={c,name:title(r.FranchiseName||''),n:0,s:0};e.n++;e.s+=parseFloat(String(r['Net price']).replace(/,/g,''))||0}
+  const rg=(Z.meta||'').match(/(\d{1,2}\/\d{1,2}\/\d{4})[^-]*-\s*(\d{1,2}\/\d{1,2}\/\d{4})/);
+  const all=Object.values(m);CT={m,from:rg?dk(rg[1]):0,to:rg?dk(rg[2]):0,n:all.reduce((a,e)=>a+e.n,0),s:all.reduce((a,e)=>a+e.s,0),dups:Z.filter(r=>String(r.Icrno||'').trim()).length-sn.size}}
+ let SC=null;
+ if(S&&lastS){SC={day:lastS,m:{}};seen=new Set();
+  for(const r of S){const t=r['Ticket No'];if(seen.has(t))continue;seen.add(t);
+   if(dk(r['Soft Closure Date'])!==lastS||XS.includes(r['Call Type'].toUpperCase()))continue;
+   const b=dk(r['Call Book Date']);if(!b)continue;const d=ent(r.FrCode,r['Franchise Name']);if(!d)continue;
+   const n=Math.max(0,dd(lastS)-dd(b)),i=n>=10?10:n;
+   const e=SC.m[d.c]??={name:d.name,b:Array(11).fill(0),tot:0};e.b[i]++;e.tot++}
+  SC.list=Object.values(SC.m).sort((a,b)=>b.tot-a.tot||a.name.localeCompare(b.name))}
+ const L=Object.values(D);if(!L.length)throw Error('No franchises found in the files.');
+ L.forEach(d=>{const v=V[d.c];d.ex=v?title(Object.values(v).sort((a,b)=>b.c-a.c)[0].n):''});
+ L.forEach(d=>{d.cl=d.soft+d.oth;d.cr=has.close?(d.pend?100*d.cl/d.pend:d.cl>0?Infinity:0):null});
+ const sc={};
+ if(has.pending)sc.pending=lib(L.map(d=>d.pend));
+ if(has.mandatory)sc.mandatory=L.map(d=>d.mt>0?100*d.mc/d.mt:100);
+ if(has.close){const md=q(L.map(d=>d.cr).filter(x=>x!==null).map(x=>Math.min(100,x)),.5);sc.close=L.map(d=>d.cr===null?md:Math.min(100,d.cr))}
+ let cfull=0;
+ if(has.css){cfull=Math.max(1,Math.round(q(L.map(d=>d.cn).filter(n=>n>0),.5)||1));sc.css_score=L.map(d=>d.cn>0?Math.min(100,Math.max(0,(100*(d.ch-d.cx)/d.cn-HFLOOR)/(100-HFLOOR)*100))*Math.min(1,d.cn/cfull):0)}
+ if(has.amc)sc.amc=hib(L.map(d=>d.amc));
+ const keys=ORDER.filter(k=>sc[k]);const tw=keys.reduce((a,k)=>a+W[k],0);
+ L.forEach((d,i)=>{d.s={};keys.forEach(k=>d.s[k]=Math.round(sc[k][i]*10)/10);
+  d.total=Math.round(keys.reduce((a,k)=>a+d.s[k]*W[k]/tw,0)*10)/10;
+  d.hp=d.cn>0?100*(d.ch-d.cx)/d.cn:null});
+ L.sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+ const T=+$('top').value||0,B=+$('bot').value||0;
+ L.forEach((d,i)=>{d.rank=i+1;d.g=i<T?'top':i>=L.length-B?'bottom':'average'});
+ return{L,keys,has,tw,SC,RK,cfull,CT,days:[...TD].sort((a,b)=>a-b)}}
+
+const col=(v,lo=0,hi=100)=>{const G=[99,190,123],Y=[255,235,132],Rr=[248,105,107],m=(lo+hi)/2;
+ const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+ const c=hi===lo?G:v>=m?mix(Y,G,(v-m)/(hi-m||1)):mix(Rr,Y,(v-lo)/(m-lo||1));return`rgb(${c})`};
+const fmt=n=>n===null?'-':n===Infinity?'No pending':Math.round(n)+'%';
+const ctxt=(d,k)=>k==='close'?fmt(d.cr):Math.round(d.s[k]),cbg=(d,k)=>k==='close'&&d.cr===null?'#fff':col(d.s[k]);
+
+function table(){const{L,keys,has}=R;const tl=L.map(d=>d.total),lo=Math.min(...tl),hi=Math.max(...tl);
+ let h=`<tr><th>Rank</th><th>Franchise</th>${keys.map(k=>`<th>${LB[k]}<br><small>${W[k]}%</small></th>`).join('')}<th>Total</th></tr>`;
+ for(const d of L)h+=`<tr class="${d.g}"><td>${d.rank}</td><td class="n">${d.name}</td>${keys.map(k=>`<td class="c" style="background:${cbg(d,k)}">${ctxt(d,k)}</td>`).join('')}<td class="c" style="background:${col(d.total,lo,hi)}">${d.total.toFixed(1)}</td></tr>`;
+ $('tb').innerHTML=h}
+
+function tableSoft(){const SC=R.SC;if(!SC||!SC.list.length){$('sch').textContent='Soft closure by days taken';$('sb').innerHTML='<tr><td>No soft closure file, or no calls on the report day.</td></tr>';return}
+ const l=SC.list,tl=l.map(e=>e.tot),lo=Math.min(...tl),hi=Math.max(...tl);
+ $('sch').textContent='Soft closure by days taken | '+dshow(SC.day);
+ let h='<tr><th>Franchise</th>'+Array.from({length:10},(_,i)=>`<th>${i}</th>`).join('')+'<th>10+</th><th>Grand Total</th></tr>';
+ for(const e of l)h+=`<tr><td class="n">${esc(e.name)}</td>${e.b.map(v=>`<td>${v||''}</td>`).join('')}<td class="c" style="background:${col(e.tot,lo,hi)}">${e.tot}</td></tr>`;
+ h+=`<tr><th class="n" style="text-align:left">Total</th>${Array.from({length:11},(_,i)=>`<th>${l.reduce((a,e)=>a+e.b[i],0)}</th>`).join('')}<th>${l.reduce((a,e)=>a+e.tot,0)}</th></tr>`;
+ $('sb').innerHTML=h}
+function pngSoft(){const SC=R.SC;if(!SC||!SC.list.length)return null;const l=SC.list,sc=2,rh=26,hh=30,cw=[270,...Array(11).fill(44),96],tw=cw.reduce((a,b)=>a+b,0);
+ const cv=document.createElement('canvas');cv.width=tw*sc;cv.height=(30+hh+(l.length+1)*rh)*sc;const x=cv.getContext('2d');x.scale(sc,sc);
+ x.fillStyle='#fff';x.fillRect(0,0,tw,cv.height);x.font='12px Arial';x.fillStyle='#444';x.textBaseline='middle';x.fillText('Soft closure by days taken | '+dshow(SC.day)+' | calls soft closed that day, courtesy visit and mandatory calls excluded',6,15);
+ const cell=(i,y,h,t,bg,b,al)=>{const X=cw.slice(0,i).reduce((a,c)=>a+c,0);x.fillStyle=bg;x.fillRect(X,y,cw[i],h);x.strokeStyle='#b8b8b8';x.strokeRect(X,y,cw[i],h);x.fillStyle='#111';x.font=(b?'bold ':'')+'11.5px Arial';x.textAlign=al||'center';x.fillText(t,al==='left'?X+6:X+cw[i]/2,y+h/2,cw[i]-8)};
+ ['Franchise',...Array.from({length:10},(_,i)=>String(i)),'10+','Grand Total'].forEach((t,i)=>cell(i,30,hh,t,'#DCE6F1',1,i?'center':'left'));
+ const tl=l.map(e=>e.tot),lo=Math.min(...tl),hi=Math.max(...tl);
+ l.forEach((e,r)=>{const y=30+hh+r*rh;cell(0,y,rh,e.name.slice(0,40),'#fff',0,'left');e.b.forEach((v,i)=>cell(i+1,y,rh,v?String(v):'','#fff'));cell(12,y,rh,String(e.tot),col(e.tot,lo,hi),1)});
+ const y=30+hh+l.length*rh;cell(0,y,rh,'Total','#DCE6F1',1,'left');for(let i=0;i<11;i++)cell(i+1,y,rh,String(l.reduce((a,e)=>a+e.b[i],0)),'#DCE6F1',1);cell(12,y,rh,String(l.reduce((a,e)=>a+e.tot,0)),'#DCE6F1',1);
+ return cv.toDataURL('image/png').split(',')[1]}
+function png(sub,gm){const{keys,has}=R,L=sub||R.L,sc=2,rh=26,hh=44,cw=[sub?78:50,260,...keys.map(()=>132),70],tw=cw.reduce((a,b)=>a+b,0),hd=[sub?'State Rank':'Rank','Franchise',...keys.map(k=>LB[k]+' ('+W[k]+'%)'),'Total'];
+ const cv=document.createElement('canvas');cv.width=tw*sc;cv.height=(30+hh+L.length*rh)*sc;const x=cv.getContext('2d');x.scale(sc,sc);
+ x.fillStyle='#fff';x.fillRect(0,0,tw,cv.height);x.font='12px Arial';x.fillStyle='#444';x.textBaseline='middle';
+ x.fillText('Branch performance ranking | '+dshow(R.RK)+' | AMC and CSS are month to date'+(has.close?' | Pending vs Closure % = closed / pending':'')+(sub?' | '+EXN+' franchisees, State Rank = rank in the whole state':''),6,15,tw-12);
+ const cell=(i,y,h,t,bg,b,al)=>{const X=cw.slice(0,i).reduce((a,c)=>a+c,0);x.fillStyle=bg;x.fillRect(X,y,cw[i],h);x.strokeStyle='#b8b8b8';x.strokeRect(X,y,cw[i],h);
+  x.fillStyle='#111';x.font=(b?'bold ':'')+'11.5px Arial';x.textAlign=al||'center';x.fillText(t,al==='left'?X+6:X+cw[i]/2,y+h/2,cw[i]-8)};
+ hd.forEach((t,i)=>cell(i,30,hh,t,'#DCE6F1',1));
+ const tl=L.map(d=>d.total),lo=Math.min(...tl),hi=Math.max(...tl),gb={top:'#d5f0da',bottom:'#fadbd8',average:'#fff'};
+ L.forEach((d,r)=>{const y=30+hh+r*rh;let i=0;const gg=gm?gm[d.c]:d.g;cell(i++,y,rh,d.rank,gb[gg],1);cell(i++,y,rh,d.name.slice(0,36),gb[gg],0,'left');
+  keys.forEach(k=>cell(i++,y,rh,ctxt(d,k),cbg(d,k)));
+  cell(i,y,rh,d.total.toFixed(1),col(d.total,lo,hi),1)});
+ return cv.toDataURL('image/png').split(',')[1]}
+
+function pngTech(L){L=L||exList();if(!L.length)return null;const cw=[270,90,90,120,90,100,80,90],tw=cw.reduce((a,b)=>a+b,0),sc=2,rh=28,hh=34,
+ hd=['Technician','Pending','Closed','CSS Collected','Happy','Not Happy','OK','CSS %'];
+ const blocks=L.map(d=>{const all=d.tech||{},ua=all.notassigned||{n:'Not assigned',pend:0,cl:0,cn:0,ch:0,cx:0,ok:0},ts=Object.entries(all).filter(([k,t])=>k!=='notassigned'&&(t.pend||t.cl||t.cn)).map(e=>e[1]).sort((a,b)=>b.pend-a.pend||b.cl-a.cl||b.cn-a.cn||a.n.localeCompare(b.n));
+  const sum=f=>ts.reduce((a,t)=>a+f(t),0)+f(ua);return{name:d.name,ts,ua,tot:[sum(t=>t.pend),sum(t=>t.cl),sum(t=>t.cn),sum(t=>t.ch),sum(t=>t.cx),sum(t=>t.ok)]}});
+ const rows=blocks.reduce((a,b)=>a+2+b.ts.length,0)+1;
+ const cv=document.createElement('canvas');cv.width=tw*sc;cv.height=(30+hh+rows*rh)*sc;const x=cv.getContext('2d');x.scale(sc,sc);
+ x.fillStyle='#fff';x.fillRect(0,0,tw,cv.height);x.font='12px Arial';x.fillStyle='#444';x.textBaseline='middle';x.textAlign='left';x.fillText('Technician-wise report | '+dshow(R.RK)+' | CSS is from the uploaded file | Closed = calls closed, courtesy visit and mandatory calls excluded | Pending: green = low, red = high | CSS % = (Happy - Not Happy) / CSS Collected',6,15,tw-12);
+ const cell=(i,y,h,t,bg,b,al)=>{const X=cw.slice(0,i).reduce((a,c)=>a+c,0);x.fillStyle=bg;x.fillRect(X,y,cw[i],h);x.strokeStyle='#b8b8b8';x.strokeRect(X,y,cw[i],h);x.fillStyle='#111';x.font=(b?'bold ':'')+'12px Arial';x.textAlign=al||'center';x.fillText(String(t),al==='left'?X+8:X+cw[i]/2,y+h/2,cw[i]-12)};
+ hd.forEach((t,i)=>cell(i,30,hh,t,'#C9D6E8',1,i?'center':'left'));
+ const mxP=Math.max(1,...blocks.flatMap(b=>[...b.ts.map(t=>t.pend),b.ua.pend]));let y=30+hh;const line=(name,v,bg,b,bad)=>{cell(0,y,rh,name,bg,b,'left');v.forEach((n,i)=>{let c=bg;if(!b){if(i===0)c=col(100-100*n/mxP);else if(n>0)c=['','#d5f0da','','#d5f0da','#fadbd8','#fdf0d5'][i]||bg}cell(i+1,y,rh,n,c,b)});const p=v[2]>0?100*(v[3]-v[4])/v[2]:null;cell(7,y,rh,p===null?'-':Math.round(p)+'%',p===null?bg:col(Math.max(0,Math.min(100,(p-80)/20*100))),b);y+=rh};
+ blocks.forEach(b=>{line(b.name,b.tot,'#DCE6F1',1);b.ts.forEach(t=>line('   '+t.n,[t.pend,t.cl,t.cn,t.ch,t.cx,t.ok],'#fff',0));line('   Not assigned',[b.ua.pend,b.ua.cl,b.ua.cn,b.ua.ch,b.ua.cx,b.ua.ok],'#fff',0)});
+ const g=[0,1,2,3,4,5].map(i=>blocks.reduce((a,b)=>a+b.tot[i],0));line('Total',g,'#C9D6E8',1);
+ return cv.toDataURL('image/png').split(',')[1]}
+
+function pngContract(){const L=exList();if(!R.CT||!L.length)return null;const m=R.CT.m,all=Object.values(m),pn=q(all.map(e=>e.n),.9)||1,ps=q(all.map(e=>e.s),.9)||1,
+ data=L.map(d=>{const e=m[d.c]||{n:0,s:0};return{name:d.name,n:e.n,s:e.s}}).sort((a,b)=>b.s-a.s||b.n-a.n),
+ cw=[300,150,170],tw=cw.reduce((a,b)=>a+b,0),sc=2,rh=30,hh=36,top=30,foot=26,f=v=>Math.round(v).toLocaleString('en-IN');
+ const cv=document.createElement('canvas');cv.width=tw*sc;cv.height=(top+hh+(data.length+1)*rh+foot)*sc;const x=cv.getContext('2d');x.scale(sc,sc);
+ x.fillStyle='#fff';x.fillRect(0,0,tw,cv.height);x.font='12px Arial';x.fillStyle='#444';x.textBaseline='middle';x.textAlign='left';
+ x.fillText('Service contracts | '+(R.CT.from?dshow(R.CT.from)+' to '+dshow(R.CT.to):dshow(R.RK))+' | duplicate ICR numbers removed',6,15,tw-12);
+ const cell=(i,y,h,t,bg,b,al)=>{const X=cw.slice(0,i).reduce((a,c)=>a+c,0);x.fillStyle=bg;x.fillRect(X,y,cw[i],h);x.strokeStyle='#b8b8b8';x.strokeRect(X,y,cw[i],h);x.fillStyle='#111';x.font=(b?'bold ':'')+'12.5px Arial';x.textAlign=al||'center';x.fillText(String(t),al==='left'?X+8:X+cw[i]/2,y+h/2,cw[i]-12)};
+ ['Franchisee','Contracts (unique ICR)','Net Price (INR)'].forEach((t,i)=>cell(i,top,hh,t,'#DCE6F1',1,i?'center':'left'));
+ data.forEach((d,r)=>{const y=top+hh+r*rh;cell(0,y,rh,d.name.slice(0,40),'#fff',0,'left');cell(1,y,rh,f(d.n),col(100*Math.min(1,d.n/pn)),1);cell(2,y,rh,f(d.s),col(100*Math.min(1,d.s/ps)),1)});
+ const y=top+hh+data.length*rh;cell(0,y,rh,'Total','#DCE6F1',1,'left');cell(1,y,rh,f(data.reduce((a,d)=>a+d.n,0)),'#DCE6F1',1);cell(2,y,rh,f(data.reduce((a,d)=>a+d.s,0)),'#DCE6F1',1);
+ x.font='11px Arial';x.fillStyle='#666';x.textAlign='left';x.fillText('Colour: green = at or above the state top 10% level, red = far below it',6,y+rh+foot/2,tw-12);
+ return cv.toDataURL('image/png').split(',')[1]}
+
+function pngData(sub,gm){const{has}=R,L=sub||R.L,sc=2,rh=26,hh=44,cw=[sub?78:50,260,110,150,150,135,140,145,110,125,155],tw=cw.reduce((a,b)=>a+b,0),
+ hd=[sub?'State Rank':'Rank','Franchise','Pending Calls','Mandatory Appointments','Mandatory Calls Closed','Mandatory Closure %','AMC Punched (MTD)','CSS Responses (MTD)','CSS % (MTD)','Calls Closed (all)','Pending vs Closure %'];
+ const cv=document.createElement('canvas');cv.width=tw*sc;cv.height=(30+hh+(L.length+1)*rh)*sc;const x=cv.getContext('2d');x.scale(sc,sc);
+ x.fillStyle='#fff';x.fillRect(0,0,tw,cv.height);x.font='12px Arial';x.fillStyle='#444';x.textBaseline='middle';x.fillText('Franchise data | '+dshow(R.RK)+' | AMC and CSS are month to date | Pending vs Closure % = closed / pending'+(sub?' | '+EXN+' franchisees, State Rank = rank in the whole state':''),6,15,tw-12);
+ const cell=(i,y,h,t,bg,b,al)=>{const X=cw.slice(0,i).reduce((a,c)=>a+c,0);x.fillStyle=bg;x.fillRect(X,y,cw[i],h);x.strokeStyle='#b8b8b8';x.strokeRect(X,y,cw[i],h);x.fillStyle='#111';x.font=(b?'bold ':'')+'11.5px Arial';x.textAlign=al||'center';x.fillText(t,al==='left'?X+6:X+cw[i]/2,y+h/2,cw[i]-8)};
+ hd.forEach((t,i)=>cell(i,30,hh,t,'#DCE6F1',1));
+ const gb={top:'#d5f0da',bottom:'#fadbd8',average:'#fff'},p=v=>Math.round(v)+'%';
+ L.forEach((d,r)=>{const y=30+hh+r*rh,mp=d.mt?100*d.mc/d.mt:null,ok=d.hp!==null;
+  const row=[[d.rank,gb[gm?gm[d.c]:d.g],1],[d.name.slice(0,36),gb[gm?gm[d.c]:d.g],0,'left'],[d.pend,has.pending?col(d.s.pending):'#fff'],[d.mt,'#fff'],[d.mc,'#fff'],[mp===null?'-':p(mp),mp===null?'#fff':col(mp)],[d.amc,has.amc?col(d.s.amc):'#fff'],[d.cn,'#fff'],[d.hp===null?'-':p(d.hp),ok?col(d.s.css_score):'#fff'],[d.cl,'#fff'],[fmt(d.cr),d.cr===null?'#fff':col(d.s.close)]];
+  row.forEach((c,i)=>cell(i,y,rh,String(c[0]),c[1],c[2],c[3]))});
+ const S=f=>L.reduce((a,d)=>a+f(d),0),y=30+hh+L.length*rh,mt=S(d=>d.mt),cn=S(d=>d.cn),cl=S(d=>d.cl),pe=S(d=>d.pend);
+ ['','Total',pe,mt,S(d=>d.mc),mt?p(100*S(d=>d.mc)/mt):'-',S(d=>d.amc),cn,cn?p(100*(S(d=>d.ch)-S(d=>d.cx))/cn):'-',cl,pe?p(100*cl/pe):'-'].forEach((t,i)=>cell(i,y,rh,String(t),'#DCE6F1',1,i===1?'left':'center'));
+ return cv.toDataURL('image/png').split(',')[1]}
+
+function xlsx(){const{L}=R;const H=['Franchise','Pending Calls','Mandatory Appointments','Mandatory Calls Closed','Mandatory Closure %','AMC Punched (MTD)','CSS Responses (MTD)','CSS % (MTD)','Calls Closed (all)','Closure vs Pending %'];
+ const ws={},n=L.length,last=n+2,tot=n+3;const put=(a,v,f,z)=>{ws[a]={t:typeof v==='number'?'n':'s',v};if(f)ws[a].f=f;if(z)ws[a].z=z};
+ put('A1','Franchise performance data | '+dshow(R.RK)+' | AMC and CSS month to date');H.forEach((h,i)=>put(String.fromCharCode(65+i)+'2',h));
+ L.forEach((d,i)=>{const r=i+3,E=d.mt?d.mc/d.mt:0,Lr=d.pend?d.cl/d.pend:0;
+  put('A'+r,d.name);put('B'+r,d.pend);put('C'+r,d.mt);put('D'+r,d.mc);put('E'+r,E,`IF(C${r}=0,"",D${r}/C${r})`,'0%');put('F'+r,d.amc);put('G'+r,d.cn);put('H'+r,d.hp===null?0:d.hp/100,null,'0.0%');put('I'+r,d.cl);put('J'+r,Lr,`IF(B${r}=0,"",I${r}/B${r})`,'0%')});
+ put('A'+tot,'Total');'BCDFGI'.split('').forEach(c=>put(c+tot,L.reduce((a,d)=>a+({B:d.pend,C:d.mt,D:d.mc,F:d.amc,G:d.cn,I:d.cl})[c],0),`SUM(${c}3:${c}${last})`));
+ const sT=L.reduce((a,d)=>a+d.mt,0),sC=L.reduce((a,d)=>a+d.mc,0);put('E'+tot,sT?sC/sT:0,`IF(C${tot}=0,"",D${tot}/C${tot})`,'0%');
+ put('A'+(tot+2),'Pending = every pending call after the standard filters. AMC and CSS are month to date. Mandatory closure % = closed / total appointments. AMC = AMC + Labour AMC. Closure vs Pending % = closed / pending.');
+ ws['!ref']=`A1:J${tot+2}`;ws['!cols']=[38,14,22,22,18,16,18,18,16,20].map(w=>({wch:w}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Data');if(R.SC&&R.SC.list.length){const l=R.SC.list,n2=l.length,z=XLSX.utils.aoa_to_sheet([['Soft closure by days taken | '+dshow(R.SC.day)],['Franchise',...Array.from({length:10},(_,i)=>String(i)),'10+','Grand Total'],...l.map(e=>[e.name,...e.b,e.tot]),['Total',...Array.from({length:11},(_,i)=>l.reduce((a,e)=>a+e.b[i],0)),l.reduce((a,e)=>a+e.tot,0)]]);
+ l.forEach((e,i)=>{z['M'+(i+3)]={t:'n',v:e.tot,f:`SUM(B${i+3}:L${i+3})`}});
+ 'BCDEFGHIJKL'.split('').forEach((c,i)=>{z[c+(n2+3)]={t:'n',v:l.reduce((a,e)=>a+e.b[i],0),f:`SUM(${c}3:${c}${n2+2})`}});
+ z['M'+(n2+3)]={t:'n',v:l.reduce((a,e)=>a+e.tot,0),f:`SUM(M3:M${n2+2})`};z['!cols']=[{wch:40},...Array(12).fill({wch:7})];XLSX.utils.book_append_sheet(wb,z,'Soft closure days')}
+ return XLSX.write(wb,{type:'base64',bookType:'xlsx'})}
+
+
+async function trackerXlsx(){
+ const days=R.days||[];if(!days.length)return null;
+ const xs0=$('exsel').value,xf0=$('frsel').value;let src=R.L.filter(d=>(!xs0||d.ex===xs0)&&(!xf0||d.c===xf0));if(!src.length)src=R.L;
+ const rows=[];
+ src.forEach(d=>Object.entries(d.tech||{}).forEach(([k,t])=>{if(k==='notassigned'&&!t.cl)return;if(!(t.pend||t.cl||t.cn))return;
+  rows.push({f:d.name,n:t.n,c:t.code,v:days.map(x=>t.days[x]||0)})}));
+ if(!rows.length)return null;
+ const nd=days.length;rows.forEach(r=>{r.s=r.v.reduce((a,b)=>a+b,0)});
+ rows.sort((a,b)=>a.s-b.s||a.f.localeCompare(b.f)||a.n.localeCompare(b.n));
+ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ord=n=>n+(n%100>=11&&n%100<=13?'th':(['th','st','nd','rd'][n%10]||'th')),lab=k=>ord(k%100)+' '+MON[Math.floor(k/100)%100-1];
+ const cl=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+ const xe=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const xs=(a,t,s)=>`<c r="${a}" s="${s}" t="inlineStr"><is><t>${xe(t)}</t></is></c>`,xn=(a,v,s,f)=>`<c r="${a}" s="${s}">${f?`<f>${f}</f>`:''}<v>${v}</v></c>`,xb=(a,s)=>`<c r="${a}" s="${s}"/>`;
+ const d0=3,d1=d0+nd-1,cT=d1+1,cS=d1+2,cA=d1+3,last=rows.length+1,tot=last+1,L0=cl(d0),L1=cl(d1);
+ let sd=`<row r="1">${xs('A1','Franchisee',1)}${xs('B1','Technician Name',1)}${xs('C1','Technician Code',1)}${days.map((k,i)=>xs(cl(d0+i)+'1',lab(k),1)).join('')}${xs(cl(cT)+'1','Trend',1)}${xs(cl(cS)+'1','Total',1)}${xs(cl(cA)+'1','Average',1)}</row>`;
+ rows.forEach((r,i)=>{const n=i+2,cc=/^\d+$/.test(r.c||'')?xn('C'+n,r.c,2):r.c?xs('C'+n,r.c,2):xb('C'+n,2);
+  sd+=`<row r="${n}">${xs('A'+n,r.f,2)}${xs('B'+n,r.n,2)}${cc}${r.v.map((v,j)=>xn(cl(d0+j)+n,v,2)).join('')}${xb(cl(cT)+n,6)}${xn(cl(cS)+n,r.s,2,`SUM(${L0}${n}:${L1}${n})`)}${xn(cl(cA)+n,r.s/nd,3,`AVERAGE(${L0}${n}:${L1}${n})`)}</row>`});
+ const cs=days.map((k,j)=>rows.reduce((a,r)=>a+r.v[j],0)),gt=cs.reduce((a,b)=>a+b,0);
+ sd+=`<row r="${tot}">${xb('A'+tot,4)}${xb('B'+tot,4)}${xb('C'+tot,4)}${cs.map((v,j)=>xn(cl(d0+j)+tot,v,1,`SUM(${cl(d0+j)}2:${cl(d0+j)}${last})`)).join('')}${xb(cl(cT)+tot,6)}${xn(cl(cS)+tot,gt,1,`SUM(${cl(cS)}2:${cl(cS)}${last})`)}${xn(cl(cA)+tot,gt/nd,5,`AVERAGE(${L0}${tot}:${L1}${tot})`)}</row>`;
+ const cf=days.map((k,j)=>`<conditionalFormatting sqref="${cl(d0+j)}2:${cl(d0+j)}${last}"><cfRule type="colorScale" priority="${j+2}"><colorScale><cfvo type="min"/><cfvo type="percentile" val="50"/><cfvo type="max"/><color rgb="FFF8696B"/><color rgb="FFFFEB84"/><color rgb="FF63BE7B"/></colorScale></cfRule></conditionalFormatting>`).join('')+`<conditionalFormatting sqref="B2:B${last}"><cfRule type="duplicateValues" dxfId="0" priority="1"/></conditionalFormatting>`;
+ let sp='';for(let n=2;n<=tot;n++)sp+=`<x14:sparkline><xm:f>Sheet1!${L0}${n}:${L1}${n}</xm:f><xm:sqref>${cl(cT)}${n}</xm:sqref></x14:sparkline>`;
+ const ext=`<extLst><ext uri="{05C60535-1F16-4fd2-B633-F4F36F0B64E0}" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main"><x14:sparklineGroups xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main"><x14:sparklineGroup manualMax="0" manualMin="0" displayEmptyCellsAs="gap" high="1" low="1"><x14:colorSeries rgb="FF376092"/><x14:colorNegative rgb="FFD00000"/><x14:colorAxis rgb="FF000000"/><x14:colorMarkers rgb="FFD00000"/><x14:colorFirst rgb="FFD00000"/><x14:colorLast rgb="FFD00000"/><x14:colorHigh rgb="FFFF0000"/><x14:colorLow rgb="FF00B050"/><x14:sparklines>${sp}</x14:sparklines></x14:sparklineGroup></x14:sparklineGroups></ext></extLst>`;
+ const cols=`<cols><col min="1" max="1" width="26" customWidth="1"/><col min="2" max="2" width="24" customWidth="1"/><col min="3" max="3" width="16" customWidth="1"/><col min="4" max="${d1+1}" width="9" customWidth="1"/><col min="${cT+1}" max="${cT+1}" width="14" customWidth="1"/><col min="${cS+1}" max="${cS+1}" width="9" customWidth="1"/><col min="${cA+1}" max="${cA+1}" width="9" customWidth="1"/></cols>`;
+ const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${cl(cA)}${tot}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="14.5"/>${cols}<sheetData>${sd}</sheetData>${cf}<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>${ext}</worksheet>`;
+ const B='<border><left style="thin"><color indexed="64"/></left><right style="thin"><color indexed="64"/></right><top style="thin"><color indexed="64"/></top><bottom style="thin"><color indexed="64"/></bottom><diagonal/></border>',AL='<alignment horizontal="center" vertical="center"/>';
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FF000000"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${B}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${AL}</xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1">${AL}</xf><xf numFmtId="1" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1">${AL}</xf><xf numFmtId="0" fontId="0" fillId="2" borderId="1" xfId="0" applyFill="1" applyBorder="1"/><xf numFmtId="1" fontId="1" fillId="2" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${AL}</xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="1"><dxf><font><color rgb="FF9C0006"/></font><fill><patternFill><bgColor rgb="FFFFC7CE"/></patternFill></fill></dxf></dxfs></styleSheet>`;
+ const z=new JSZip();
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+ z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
+ z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+ z.file('xl/styles.xml',styles);z.file('xl/worksheets/sheet1.xml',sheet);
+ return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fold=l=>l.split(/\s*,\s*/).filter(Boolean).join(',\r\n ');
+function eml(to,cc,subject,html,i1,i2){
+ const b64=t=>btoa(unescape(encodeURIComponent(t))).replace(/.{76}/g,'$&\r\n'),wr=t=>t.replace(/.{76}/g,'$&\r\n'),bd='=_ifb_'+Date.now();
+ return['X-Unsent: 1','From: '+$('from').value.trim(),'To: '+fold(to),cc?'Cc: '+fold(cc):null,'Subject: '+subject,'MIME-Version: 1.0',`Content-Type: multipart/mixed; boundary="${bd}"`,'',
+ `--${bd}`,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',b64(html),
+ `--${bd}`,'Content-Type: image/png; name="Franchise_Performance_Ranking.png"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="Franchise_Performance_Ranking.png"','',wr(i1||IMG),
+ `--${bd}`,'Content-Type: image/png; name="Franchise_Performance_Data.png"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="Franchise_Performance_Data.png"','',wr(i2||DIMG),
+ `--${bd}--`,''].filter(x=>x!==null).join('\r\n')}
+const emails=()=>[...new Set(($('em').value.match(/[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[]).map(x=>x.replace(/^'+/,'').toLowerCase()))];
+let CH=[];
+const exList=()=>R.L.filter(d=>CH.length?CH.includes(norm(d.name)):!MATCH||norm(d.ex||'')===norm(MATCH));
+const NOTE='<p style="border-top:1px solid #bbb;padding-top:8px;margin-top:18px;font-size:13px"><b>Note:</b> AMC should be 90% digital. Clear collections on or before month end. Clear the total outstanding before the 7th of this month for city franchisees and before the 11th for upcountry franchisees. Only franchisees who fulfil these requirements will be eligible for benefits and schemes.</p>';
+let SIG='',FOOT='';
+const toList=()=>{const e=emails();$('err').textContent=e.length?'':'No franchisee emails in the box, so the To line only has your own address.';return e.length?e.join(','):$('from').value.trim()};
+const WRAP=h=>`<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">${h}</div>`;
+
+function mail2(){const L=exList(),ds=dshow(R.RK),n=R.L.length;
+ const T=Math.min(Math.max(+$('top').value||0,0),L.length),B=Math.min(Math.max(+$('bot').value||0,0),L.length-T);
+ const top=L.slice(0,T),bot=L.slice(L.length-B),avg=L.slice(T,L.length-B);
+ const gm={};top.forEach(d=>gm[d.c]='top');bot.forEach(d=>gm[d.c]='bottom');avg.forEach(d=>gm[d.c]='average');
+ const strong=d=>R.keys.reduce((a,k)=>d.s[k]>d.s[a]?k:a),weak=d=>R.keys.reduce((a,k)=>d.s[k]<d.s[a]?k:a);
+ const box=(bg,bd,ink,h,intro,items)=>items.length?`<div style="background:${bg};border-left:6px solid ${bd};color:${ink};padding:12px 16px;margin:14px 0"><p style="margin:0 0 6px;font-size:16px;font-weight:bold">${h}</p><p style="margin:0 0 8px">${intro}</p><ul style="margin:0;padding-left:20px">${items.map(x=>`<li style="margin:3px 0">${x}</li>`).join('')}</ul></div>`:'';
+ const nm=d=>`<b>${esc(d.name)}</b> (rank ${d.rank} of ${n}, score ${d.total.toFixed(1)})`;
+ const g=box('#e3f4e7','#1E8449','#14532d','Top performers','Well done to these partners. You are doing what I expect and more, so thank you, and please keep it going.',top.map(d=>`${nm(d)}. Strongest area: ${LB[strong(d)]} (${Math.round(d.s[strong(d)])}/100).`));
+ const a=box('#fdf0d5','#B9770E','#7a4b00','Average performers','You can move up the table from here. Pick your weakest parameter below, work on it this week, and I want to see it move in the next report.',avg.map(d=>`${nm(d)}. Focus on ${LB[weak(d)]} (${Math.round(d.s[weak(d)])}/100).`));
+ const r=box('#fadbd8','#B03A2E','#7b1e14','Bottom performers','You are at the bottom of the leaderboard and that is not acceptable. Your numbers are far below the branch standard. I will be calling you today, and I want a written action plan from each of you by tomorrow evening. If the next report shows no improvement, I will escalate it.',bot.map(d=>`${nm(d)}. ${d.pend?d.pend+' pending calls, oldest '+d.oldest+' days. ':''}Weakest area: ${LB[weak(d)]} (${Math.round(d.s[weak(d)])}/100).`));
+ const html=WRAP(`<p>Dear Business Partners,</p><p>Here is where each of you stands in the daily review as of ${ds}, ranked out of ${n} franchisees in the branch. AMC and CSS are month to date. The score card and the data sheet attached cover only your franchisees, with your rank in the state.</p>${g}${a}${r}${FOOT}`);
+ return eml(toList(),$('cc').value.split(',').map(x=>x.trim()).filter(Boolean).join(','),'Your rank in the daily performance review | '+ds,html,png(L,gm),pngData(L,gm))}
+
+const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const b2b=(b64,type)=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type})};
+function fillEx(){const m={};R.L.forEach(d=>{if(d.ex)m[d.ex]=1});const n=Object.keys(m).sort();
+ $('exsel').innerHTML=n.length?n.map(x=>`<option value="${esc(x).replace(/"/g,'&quot;')}">${esc(x)}</option>`).join(''):'<option value="">All</option>';
+ const def=n.find(x=>norm(x)===norm(MATCH));if(def)$('exsel').value=def;fillFr()}
+function fillFr(){const s=$('exsel').value;$('frsel').innerHTML='<option value="">All franchisees</option>'+R.L.filter(d=>!s||d.ex===s).map(d=>`<option value="${d.c}">${esc(d.name)}</option>`).join('');showTech()}
+function showTech(){const s=$('exsel').value,f=$('frsel').value;TIMG=pngTech(R.L.filter(d=>(!s||d.ex===s)&&(!f||d.c===f)));if(TIMG)$('tp').src='data:image/png;base64,'+TIMG;else $('tp').removeAttribute('src')}
+$('exsel').onchange=fillFr;$('frsel').onchange=showTech;
+
+let AGE={};
+const ageOk=()=>R.SC||R.has.pending;
+const AGEMSG='The closure ageing report needs the Pending call file or the Soft closure file.';
+const ageL=()=>R.L.filter(d=>d.ex||d.pend||d.cn||d.amc||d.clm||(R.SC&&R.SC.m[d.c]));
+const ageKeys=()=>[...new Set(ageL().map(d=>d.ex||'Not assigned'))].sort();
+function ageRow(d){const e=(R.SC&&R.SC.m[d.c])||{tot:0};return{b0:d.p0,b1:d.p1,b2:d.p2,g3:d.g3,g4:d.g4,p:d.pend,t:e.tot,cn:d.cn,hp:d.ch-d.cx,clm:d.clm||0,amc:d.amc}}
+function ageSum(a,name){const s=k=>a.reduce((x,r)=>x+r[k],0);return{name,b0:s('b0'),b1:s('b1'),b2:s('b2'),g3:s('g3'),g4:s('g4'),p:s('p'),t:s('t'),cn:s('cn'),hp:s('hp'),clm:s('clm'),amc:s('amc')}}
+function pngAge(key){if(!ageOk())return null;const has=R.has,sc0=!!R.SC,day=sc0?R.SC.day:R.RK,sp=!!key&&norm(key)==='chendrac';let data,lab;
+ if(!key){const g={};ageL().forEach(d=>{(g[d.ex||'Not assigned']??=[]).push(ageRow(d))});data=Object.entries(g).map(([n,a])=>ageSum(a,n));lab='Executive'}
+ else{data=ageL().filter(d=>(d.ex||'Not assigned')===key).map(d=>({name:d.name,...ageRow(d)}));lab='Franchise'}
+ if(!data.length)return null;
+ data.sort((a,b)=>b.t-a.t||b.b0-a.b0||a.name.localeCompare(b.name));
+ const P=v=>has.pending?v:null;
+ const C=[['0 Days',95,r=>P(r.b0),'n'],['1 Day',95,r=>P(r.b1),'n'],
+  ...(sp?[['2 Days',95,r=>P(r.b2),'n']]:[]),
+  ['>3 Days',105,r=>P(r.g3),'late'],
+  ...(sp?[]:[['>4 Days',105,r=>P(r.g4),'late']]),
+  ['Total Pending',130,r=>P(r.p),'late'],
+  ['Closures '+dshow(day).slice(0,5),140,r=>sc0?r.t:null,'good'],
+  ['CSS',90,r=>has.css?r.cn:null,'good'],
+  ['CSS %',100,r=>has.css?(r.cn>0?100*r.hp/r.cn:0):null,'pct'],
+  ['Coverage',115,r=>has.css&&sc0?(r.clm>0?100*r.cn/r.clm:0):null,'pct'],
+  ['AMC',100,r=>has.amc?r.amc:null,'good']];
+ const vals=r=>C.map(c=>c[2](r)),show=(v,i)=>v===null?'-':C[i][3]==='pct'?Math.round(v)+'%':String(v);
+ const V=data.map(vals),T=vals(ageSum(data,'Grand Total'));
+ const rng=i=>{const a=V.map(v=>v[i]).filter(v=>v!==null);return a.length?[Math.min(...a),Math.max(...a)]:[0,0]};
+ const paint=(i,v)=>{const k=C[i][3];if(v===null||k==='n'||V.length<2)return '#fff';const[lo,hi]=rng(i);if(hi===lo)return '#fff';return col(k==='late'?lo+hi-v:v,lo,hi)};
+ const cw=[290,...C.map(c=>c[1])],tw=cw.reduce((a,b)=>a+b,0),sc=2,rh=32,hh=40,top=44,hd=[lab,...C.map(c=>c[0])];
+ const cv=document.createElement('canvas');cv.width=tw*sc;cv.height=(top+hh+(data.length+1)*rh)*sc;const x=cv.getContext('2d');x.scale(sc,sc);
+ x.fillStyle='#fff';x.fillRect(0,0,tw,cv.height);x.fillStyle='#444';x.textBaseline='middle';x.textAlign='left';x.font='12px Arial';
+ x.fillText('Closure ageing | '+dshow(day)+' | '+(key?key+' franchisees':'Full branch, all executives'),6,13,tw-12);
+ x.fillText('Days = age of pending calls | Closures = calls closed that day | CSS = CSS collected | CSS % = (Happy - Not Happy) / CSS collected | Coverage = CSS collected / closed calls',6,31,tw-12);
+ const cell=(i,y,h,t,bg,b)=>{const X=cw.slice(0,i).reduce((a,c)=>a+c,0);x.fillStyle=bg;x.fillRect(X,y,cw[i],h);x.strokeStyle='#b8b8b8';x.strokeRect(X,y,cw[i],h);x.fillStyle='#111';x.font=(b?'bold ':'')+'13px Arial';x.textAlign='center';x.fillText(t,X+cw[i]/2,y+h/2,cw[i]-10)};
+ hd.forEach((t,i)=>cell(i,top,hh,t,'#DCE6F1',1));
+ data.forEach((r,k)=>{const y=top+hh+k*rh;cell(0,y,rh,r.name.slice(0,40),'#fff',0);V[k].forEach((v,i)=>cell(i+1,y,rh,show(v,i),paint(i,v),0))});
+ const y=top+hh+data.length*rh;cell(0,y,rh,'Grand Total','#DCE6F1',1);T.forEach((v,i)=>cell(i+1,y,rh,show(v,i),'#DCE6F1',1));
+ return cv.toDataURL('image/png').split(',')[1]}
+const ageImg=k=>AGE[k]??=pngAge(k);
+const ageName=k=>'Closure_Ageing_'+(k?k.replace(/[^\w-]+/g,'_'):'Full_Branch')+'_'+dshow(R.RK).replace(/\//g,'-');
+function fillAge(){AGE={};const ak=ageKeys(),mine=MATCH?ak.filter(x=>norm(x)===norm(MATCH)):[];$('agesel').innerHTML=(mine.length?mine:ak).map(x=>`<option value="${esc(x).replace(/"/g,'&quot;')}">${esc(x)} franchisees</option>`).join('');showAge()}
+function showAge(){$('anote').textContent=ageOk()?'':AGEMSG;const b=ageOk()?ageImg($('agesel').value):null;if(b)$('ap').src='data:image/png;base64,'+b;else $('ap').removeAttribute('src')}
+$('agesel').onchange=showAge;
+$('dage').onclick=()=>{const b=ageOk()?ageImg($('agesel').value):null;if(b)dl(b2b(b,'image/png'),ageName($('agesel').value)+'.png');else $('err').textContent=AGEMSG};
+$('go').onclick=async()=>{$('err').textContent='';$('go').disabled=true;$('go').textContent='Building...';
+ try{R=await build();IMG=png();DIMG=pngData();XL=xlsx();SIMG=pngSoft();fillEx();fillAge();CIMG=pngContract();$('cwrap').hidden=!CIMG;if(CIMG)$('cp').src='data:image/png;base64,'+CIMG;table();tableSoft();
+  $('sum').textContent=`${R.L.length} franchises ranked as of ${dshow(R.RK)}. AMC and CSS count every row in the uploaded files. ${exList().length} franchisees found under "${EXN.trim()}". ${R.CT?`Service contracts: ${R.CT.n} unique ICR numbers, ${R.CT.dups} duplicates removed. `:''}CSS needs ${R.cfull} responses for full marks, fewer responses lose marks in proportion. Weights are scored out of ${R.tw}% of the full 100%${R.tw<100?' and rescaled':''}.`;
+  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth'})}
+ catch(e){$('err').textContent=e.message}
+ $('go').disabled=false;$('go').textContent='Build leaderboard'};
+$('dpng').onclick=()=>dl(b2b(IMG,'image/png'),'Franchise_Performance_Ranking.png');
+$('ddata').onclick=()=>dl(b2b(DIMG,'image/png'),'Franchise_Performance_Data.png');
+$('dxls').onclick=()=>dl(b2b(XL,'application/octet-stream'),'Franchise_Performance_Data.xlsx');
+$('dtech').onclick=()=>{const s=$('exsel').value;if(TIMG)dl(b2b(TIMG,'image/png'),'Technician_Report_'+(s||'All').replace(/\s+/g,'_')+($('frsel').value?'_'+$('frsel').selectedOptions[0].text.replace(/[^\w-]+/g,'_'):'')+'_'+dshow(R.RK).replace(/\//g,'-')+'.png');else $('err').textContent='No franchisee data found for the selected executive.'};
+$('dcon').onclick=()=>{if(CIMG)dl(b2b(CIMG,'image/png'),'Service_Contracts_'+dshow(R.RK).replace(/\//g,'-')+'.png');else $('err').textContent=R.CT?'None of '+EXN+'\'s franchisees were found in the files.':'Choose the Service contract file first.'};
+$('dtrk').onclick=async()=>{$('err').textContent='';const b=await trackerXlsx();if(b)dl(b,'SA_call_closure_tracker.xlsx');else $('err').textContent='The call closure tracker needs the Soft closure file with closed calls and technician names.'};
+$('dsc').onclick=()=>{if(SIMG)dl(b2b(SIMG,'image/png'),'Soft_Closure_Days.png');else $('err').textContent='No soft closure data for the report day.'};
+$('dm2').onclick=()=>{$('err').textContent='';if(!R.keys.length){$('err').textContent='The executive mail needs at least one scored file (Pending, Mandatory, Soft closure with Pending, CSS or AMC).';return}if(!$('from').value.trim()){$('err').textContent='Enter the From address first.';return}
+ if(!exList().length){$('err').textContent='None of '+EXN+'\'s franchisees were found in the files.';return}
+ dl(new Blob([mail2()],{type:'message/rfc822'}),'Executive_Mail_'+EXN.trim().replace(/\W+/g,'_')+'_Franchisees.eml')};
+
+/* ============ Executive profiles ============ */
+const LS='ifb_lb_profiles_v1',LSL='ifb_lb_last_v1';
+const DEF=[
+ {
+  "id": "prajaktadhalpe",
+  "name": "Prajakta Dhalpe",
+  "match": "Prajakta Dhalpe",
+  "from": "prajakta_dhalpe@ifbglobal.com",
+  "cc": "ashraf@ifbglobal.com, chanukya_leddala@ifbglobal.com, vinod_reddy@ifbglobal.com",
+  "top": 1,
+  "bot": 1,
+  "emails": "sanjanaassociates1459@gmail.com, sasienterprises2024@gmail.com, sjrassociates431@gmail.com, saisahastraassociates2022@gmail.com",
+  "ch": [
+   "sanjanaassociates",
+   "sasienterprises",
+   "sjrassociates",
+   "saisahastraassociates"
+  ],
+  "sig": "Regards,\nPrajakta Dhalpe\nIFB Industries Ltd."
+ },
+ {
+  "id": "shivanagababu",
+  "name": "Shiva Nagababu",
+  "match": "Shiva Nagababu",
+  "from": "prathipati_babu@ifbglobal.com",
+  "cc": "ashraf@ifbglobal.com, chanukya_leddala@ifbglobal.com, vinod_reddy@ifbglobal.com",
+  "top": 1,
+  "bot": 1,
+  "emails": "jvsenterprises4@gmail.com, sivasaienterprises251@gmail.com, haridurgha321@gmail.com",
+  "ch": [
+   "haridurghaassociates",
+   "sivasaienterprises",
+   "jvsenterprises"
+  ],
+  "sig": "Thanks & Regards,\nP.V SivaNagababu | Sr.Service Executive,\nIFB Industries Ltd.\nTNK Empire, Moosapet, Secunderabad, Telangana, 500018.\n(M) +91- 9154152766\nWeb: http://www.ifbappliances.com | Email: prathipati_babu@ifbglobal.com"
+ },
+ {
+  "id": "chendra",
+  "name": "Chendra",
+  "match": "Chendra",
+  "from": "chendra_shaker@ifbglobal.com",
+  "cc": "ashraf@ifbglobal.com, chanukya_leddala@ifbglobal.com, vinod_reddy@ifbglobal.com",
+  "top": 3,
+  "bot": 3,
+  "emails": "Ayaan.Associates.ifb@gmail.com, rajugugulothu66@gmail.com, sridherenterprises@gmail.com, dkhan006@gmail.com, Karthikenterprises2k26@gmail.com, ubs.enterprises.ifb@gmail.com, sriramaservices123@gmail.com, sm1ifb1992@gmail.com, srk.kzpt@gmail.com, sriramasolutions955@gmail.com, rudraassociates0809@gmail.com, gurudeventerprises.hnk@gmail.com, skanda.ifb25@gmail.com, srikaarthikeyahassociates@gmail.com, srivignahartha1211@gmail.com",
+  "ch": [
+   "rudraassociates",
+   "rajuenterprises",
+   "sriramaservices",
+   "sriramasolutions",
+   "sm1enterprises",
+   "skandaenterprises",
+   "sridherenterprises",
+   "srikaarthikeyahassociates",
+   "gurudeventerprises",
+   "karthikenterprises",
+   "ubsenterprises",
+   "ayaanassociates",
+   "sriradhakrishnaservices",
+   "daassociates",
+   "srivignaharthatechnoservices"
+  ],
+  "sig": "Regards,\nChendra\nIFB Industries Ltd."
+ },
+ {
+  "id": "guest",
+  "name": "Guest",
+  "match": "",
+  "guest": true,
+  "from": "",
+  "cc": "ashraf@ifbglobal.com, chanukya_leddala@ifbglobal.com, vinod_reddy@ifbglobal.com",
+  "top": 3,
+  "bot": 3,
+  "emails": "",
+  "ch": [],
+  "sig": ""
+ }
+];
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const hx=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const EMRX=/[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+let PROFS={},CUR=null;
+const blank=()=>({id:'',name:'',match:'',from:'',cc:DEF[0]?DEF[0].cc:'',top:3,bot:3,emails:'',ch:[],sig:''});
+const inits=n=>(String(n).trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'?').toUpperCase();
+const complete=p=>!!(p.from&&(p.emails||'').match(EMRX));
+function sigHtml(txt,name){
+ let L=String(txt||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!L.length)L=['Regards,',name||''].filter(Boolean);
+ const lk=s=>hx(s).replace(/(https?:\/\/[^\s<|]+)/g,'<a href="$1" style="color:#1155CC">$1</a>').replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,'<a href="mailto:$1" style="color:#1155CC">$1</a>');
+ const b=L.slice(0,2).map(lk).join('<br>'),r=L.slice(2).map(lk).join('<br>');
+ return '<p style="margin:18px 0 0;font-size:14px;line-height:1.5;color:#1F3F99"><b>'+b+'</b>'+(r?'<br>'+r:'')+'</p>';
+}
+function loadProfiles(remote){
+ PROFS={};DEF.forEach(p=>PROFS[p.id]=Object.assign({},p,{builtin:true}));
+ (remote||[]).forEach(p=>{if(p&&p.id)PROFS[p.id]=Object.assign({},PROFS[p.id]||{},p,{builtin:true})});
+ const o=ls.get(LS)||{};
+ Object.keys(o).forEach(id=>{const v=o[id];if(v&&v.deleted){delete PROFS[id];return}PROFS[id]=Object.assign({},PROFS[id]||{},v,{custom:!PROFS[id]})});
+}
+function saveOverride(id,val){const o=ls.get(LS)||{};if(val===null)delete o[id];else o[id]=val;return ls.set(LS,o)}
+function renderPicker(){
+ const q=slug($('psearch').value),list=Object.values(PROFS).filter(p=>!q||slug(p.name).includes(q)).sort((a,b)=>(!!a.guest-!!b.guest)||a.name.localeCompare(b.name));
+ $('pgrid').innerHTML=list.map(p=>`<button class="pcard" data-id="${hx(p.id)}"><span class="av">${hx(inits(p.name))}</span><span><span class="pname">${hx(p.name)}</span><br><span class="badge ${p.guest||complete(p)?'ok':'todo'}">${p.guest?'No setup needed':complete(p)?'Ready':'Add your details'}</span></span></button>`).join('')+
+ `<button class="pcard add" data-id="__new"><span class="av">+</span><span><span class="pname">Add a new profile</span><br><span class="hint">Not listed? Create yours</span></span></button>`;
+ const last=ls.get(LSL);$('cont').hidden=!(last&&PROFS[last]);if(last&&PROFS[last])$('contname').textContent='Continue as '+PROFS[last].name;
+}
+function selectProfile(id){
+ const p=PROFS[id];if(!p)return;CUR=id;ls.set(LSL,id);
+ EXN=p.name;MATCH=(p.guest&&!p.match)?'':(p.match||p.name);CH=(p.ch||[]).map(norm).filter(Boolean);
+ SIG=sigHtml(p.sig,p.guest?'':p.name);FOOT=SIG+NOTE;
+ $('top').value=p.top;$('bot').value=p.bot;$('from').value=p.from||'';$('cc').value=p.cc||'';$('em').value=p.emails||'';
+ $('em_n').textContent=((p.emails||'').match(EMRX)||[]).length+' saved';
+ $('pbav').textContent=inits(p.name);$('pbname').textContent=p.name;$('pbmail').textContent=p.from||(p.guest?'Guest mode: enter your From address and franchise emails in step 2':'No From address yet');
+ $('todo').hidden=complete(p)||!!p.guest;
+ R=null;$('out').hidden=true;$('err').textContent='';$('found').hidden=true;
+ $('picker').hidden=true;$('app').hidden=false;$('navl').hidden=false;try{history.replaceState(null,'','#'+id)}catch(e){}
+ window.scrollTo({top:0});
+}
+function showPicker(){$('app').hidden=true;$('picker').hidden=false;$('navl').hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){};renderPicker();window.scrollTo({top:0})}
+/* editor */
+const dlg=$('pdlg');let EDIT=null;
+function openEditor(id,seed){
+ EDIT=id;const p=id?PROFS[id]:Object.assign(blank(),seed||{});
+ $('pdt').textContent=id?'Edit profile':'New profile';
+ $('pf_name').value=p.name;$('pf_match').value=p.match||'';$('pf_from').value=p.from||'';$('pf_cc').value=p.cc||'';
+ $('pf_top').value=p.top;$('pf_bot').value=p.bot;$('pf_em').value=p.emails||'';$('pf_ch').value=(p.ch||[]).join('\n');$('pf_sig').value=p.sig||'';
+ $('pf_err').textContent='';$('pf_reset').hidden=!(id&&(p.builtin));$('pf_del').hidden=!(id&&p.custom);
+ $('pf_reset').textContent='Reset to default';
+ dlg.showModal();$('pf_name').focus();
+}
+$('pform').onsubmit=e=>{e.preventDefault();
+ const name=$('pf_name').value.trim(),from=$('pf_from').value.trim();
+ if(!name){$('pf_err').textContent='Please enter your name.';return}
+ if(from&&!from.match(/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/)){$('pf_err').textContent='The From address does not look like an email.';return}
+ const id=EDIT||(slug(name)||('p'+Date.now()));
+ if(!EDIT&&PROFS[id]){$('pf_err').textContent='A profile with this name already exists. Pick it from the list instead.';return}
+ const p={id,name,match:$('pf_match').value.trim(),from,cc:$('pf_cc').value.trim(),top:Math.max(0,+$('pf_top').value||0),bot:Math.max(0,+$('pf_bot').value||0),
+  emails:$('pf_em').value.trim(),ch:$('pf_ch').value.split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean),sig:$('pf_sig').value.trim()};
+ if(!saveOverride(id,p)){$('pf_err').textContent='Could not save in this browser (storage is blocked).';return}
+ loadProfiles(REMOTE);dlg.close();
+ if(!$('app').hidden&&CUR===id)selectProfile(id);else if(!EDIT)selectProfile(id);else renderPicker();
+};
+$('pf_cancel').onclick=()=>dlg.close();
+$('pf_reset').onclick=()=>{if(!EDIT||!confirm('Reset this profile to its original details?'))return;saveOverride(EDIT,null);loadProfiles(REMOTE);dlg.close();if(CUR===EDIT&&!$('app').hidden)selectProfile(EDIT);else renderPicker()};
+$('pf_del').onclick=()=>{if(!EDIT||!confirm('Delete this profile from this browser?'))return;saveOverride(EDIT,null);loadProfiles(REMOTE);dlg.close();showPicker()};
+$('pf_exp').onclick=()=>{const p=Object.assign({},EDIT&&PROFS[EDIT]);delete p.builtin;delete p.custom;dl(new Blob([JSON.stringify([p],null,2)],{type:'application/json'}),'profile_'+(p.id||'new')+'.json')};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* wiring */
+$('pgrid').addEventListener('click',e=>{const b=e.target.closest('.pcard');if(!b)return;b.dataset.id==='__new'?openEditor(null):selectProfile(b.dataset.id)});
+$('psearch').oninput=renderPicker;
+$('contbtn').onclick=()=>selectProfile(ls.get(LSL));
+$('pbedit').onclick=()=>openEditor(CUR);$('todobtn').onclick=()=>openEditor(CUR);
+$('pbswitch').onclick=showPicker;
+$('pexp').onclick=()=>{const a=Object.values(PROFS).map(p=>{const q=Object.assign({},p);delete q.builtin;delete q.custom;return q});dl(new Blob([JSON.stringify(a,null,2)],{type:'application/json'}),'profiles.json')};
+$('pimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const a=JSON.parse(await f.text());const arr=Array.isArray(a)?a:[a];const o=ls.get(LS)||{};let n=0;arr.forEach(p=>{if(p&&p.name){p.id=p.id||slug(p.name);o[p.id]=p;n++}});ls.set(LS,o);loadProfiles(REMOTE);renderPicker();alert(n+' profile(s) imported.')}catch(x){alert('That file is not a valid profiles file.')}e.target.value=''};
+/* after a build: spot executives in the reports who have no profile yet */
+new MutationObserver(()=>{if(!R||!R.L)return;
+ const names=[...new Set(R.L.map(d=>d.ex).filter(Boolean))].filter(n=>!Object.values(PROFS).some(p=>norm(p.match||p.name)===norm(n)||norm(p.name)===norm(n)));
+ const box=$('found');if(!names.length){box.hidden=true;return}
+ box.hidden=false;$('foundchips').innerHTML=names.map(n=>`<button class="o" data-n="${hx(n)}">Create profile for ${hx(n)}</button>`).join('')}).observe($('sum'),{childList:true,characterData:true,subtree:true});
+$('foundchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openEditor(null,{name:b.dataset.n,match:b.dataset.n})});
+let REMOTE=[];
+(async()=>{try{const r=await fetch('profiles.json',{cache:'no-cache'});if(r.ok){const j=await r.json();REMOTE=Array.isArray(j)?j:[]}}catch(e){}
+ loadProfiles(REMOTE);const h=location.hash.slice(1);if(h&&PROFS[h])selectProfile(h);else renderPicker()})();
+
+document.getElementById('files').addEventListener('change',e=>{const c=e.target.closest('.f');if(!c)return;let s=c.querySelector('small.fn');if(!s){s=document.createElement('small');s.className='fn';s.style.display='block';s.style.marginTop='6px';s.style.wordBreak='break-all';c.appendChild(s)}s.textContent=e.target.files[0]?e.target.files[0].name:''});
+</script></body></html>
