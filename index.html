@@ -109,7 +109,7 @@ button.d{background:var(--surface);color:var(--bad);border-color:var(--line2)}bu
 #found{margin-bottom:16px}
 </style></head><body>
 <header class="nav"><div class="nav-in">
-<a class="brand" href="#" onclick="return false"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>Franchise Leaderboard</a>
+<a class="brand" href="#" title="Back to start page" style="cursor:pointer" onclick="showPicker();return false"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>Franchise Leaderboard</a>
 <nav class="nav-links" id="navl" hidden aria-label="Sections"><a href="#s1">Files</a><a href="#s2">Settings</a><a href="#out">Results</a></nav>
 <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Runs in your browser. Nothing is uploaded.</span>
 </div></header>
@@ -470,16 +470,15 @@ const ageL=()=>R.L.filter(d=>d.ex||d.pend||d.cn||d.amc||d.clm||(R.SC&&R.SC.m[d.c
 const ageKeys=()=>[...new Set(ageL().map(d=>d.ex||'Not assigned'))].sort();
 function ageRow(d){const e=(R.SC&&R.SC.m[d.c])||{tot:0};return{b0:d.p0,b1:d.p1,b2:d.p2,g3:d.g3,g4:d.g4,p:d.pend,t:e.tot,cn:d.cn,hp:d.ch-d.cx,clm:d.clm||0,amc:d.amc}}
 function ageSum(a,name){const s=k=>a.reduce((x,r)=>x+r[k],0);return{name,b0:s('b0'),b1:s('b1'),b2:s('b2'),g3:s('g3'),g4:s('g4'),p:s('p'),t:s('t'),cn:s('cn'),hp:s('hp'),clm:s('clm'),amc:s('amc')}}
-function pngAge(key){if(!ageOk())return null;const has=R.has,sc0=!!R.SC,day=sc0?R.SC.day:R.RK,sp=!!key&&norm(key)==='chendrac';let data,lab;
+function pngAge(key){if(!ageOk())return null;const has=R.has,sc0=!!R.SC,day=sc0?R.SC.day:R.RK;let data,lab;
  if(!key){const g={};ageL().forEach(d=>{(g[d.ex||'Not assigned']??=[]).push(ageRow(d))});data=Object.entries(g).map(([n,a])=>ageSum(a,n));lab='Executive'}
  else{data=ageL().filter(d=>(d.ex||'Not assigned')===key).map(d=>({name:d.name,...ageRow(d)}));lab='Franchise'}
  if(!data.length)return null;
  data.sort((a,b)=>b.t-a.t||b.b0-a.b0||a.name.localeCompare(b.name));
  const P=v=>has.pending?v:null;
  const C=[['0 Days',95,r=>P(r.b0),'n'],['1 Day',95,r=>P(r.b1),'n'],
-  ...(sp?[['2 Days',95,r=>P(r.b2),'n']]:[]),
   ['>3 Days',105,r=>P(r.g3),'late'],
-  ...(sp?[]:[['>4 Days',105,r=>P(r.g4),'late']]),
+  ['>4 Days',105,r=>P(r.g4),'late'],
   ['Total Pending',130,r=>P(r.p),'late'],
   ['Closures '+dshow(day).slice(0,5),140,r=>sc0?r.t:null,'good'],
   ['CSS',90,r=>has.css?r.cn:null,'good'],
@@ -526,67 +525,6 @@ $('dm2').onclick=()=>{$('err').textContent='';if(!R.keys.length){$('err').textCo
 /* ============ Executive profiles ============ */
 const LS='ifb_lb_profiles_v1',LSL='ifb_lb_last_v1';
 const DEF=[
- {
-  "id": "prajaktadhalpe",
-  "name": "Prajakta Dhalpe",
-  "match": "Prajakta Dhalpe",
-  "from": "prajakta_dhalpe@ifbglobal.com",
-  "cc": "ashraf@ifbglobal.com, chanukya_leddala@ifbglobal.com, vinod_reddy@ifbglobal.com",
-  "top": 1,
-  "bot": 1,
-  "emails": "sanjanaassociates1459@gmail.com, sasienterprises2024@gmail.com, sjrassociates431@gmail.com, saisahastraassociates2022@gmail.com",
-  "ch": [
-   "sanjanaassociates",
-   "sasienterprises",
-   "sjrassociates",
-   "saisahastraassociates"
-  ],
-  "sig": "Regards,\nPrajakta Dhalpe\nIFB Industries Ltd."
- },
- {
-  "id": "shivanagababu",
-  "name": "Shiva Nagababu",
-  "match": "Shiva Nagababu",
-  "from": "prathipati_babu@ifbglobal.com",
-  "cc": "ashraf@ifbglobal.com, chanukya_leddala@ifbglobal.com, vinod_reddy@ifbglobal.com",
-  "top": 1,
-  "bot": 1,
-  "emails": "jvsenterprises4@gmail.com, sivasaienterprises251@gmail.com, haridurgha321@gmail.com",
-  "ch": [
-   "haridurghaassociates",
-   "sivasaienterprises",
-   "jvsenterprises"
-  ],
-  "sig": "Thanks & Regards,\nP.V SivaNagababu | Sr.Service Executive,\nIFB Industries Ltd.\nTNK Empire, Moosapet, Secunderabad, Telangana, 500018.\n(M) +91- 9154152766\nWeb: http://www.ifbappliances.com | Email: prathipati_babu@ifbglobal.com"
- },
- {
-  "id": "chendra",
-  "name": "Chendra",
-  "match": "Chendra",
-  "from": "chendra_shaker@ifbglobal.com",
-  "cc": "ashraf@ifbglobal.com, chanukya_leddala@ifbglobal.com, vinod_reddy@ifbglobal.com",
-  "top": 3,
-  "bot": 3,
-  "emails": "Ayaan.Associates.ifb@gmail.com, rajugugulothu66@gmail.com, sridherenterprises@gmail.com, dkhan006@gmail.com, Karthikenterprises2k26@gmail.com, ubs.enterprises.ifb@gmail.com, sriramaservices123@gmail.com, sm1ifb1992@gmail.com, srk.kzpt@gmail.com, sriramasolutions955@gmail.com, rudraassociates0809@gmail.com, gurudeventerprises.hnk@gmail.com, skanda.ifb25@gmail.com, srikaarthikeyahassociates@gmail.com, srivignahartha1211@gmail.com",
-  "ch": [
-   "rudraassociates",
-   "rajuenterprises",
-   "sriramaservices",
-   "sriramasolutions",
-   "sm1enterprises",
-   "skandaenterprises",
-   "sridherenterprises",
-   "srikaarthikeyahassociates",
-   "gurudeventerprises",
-   "karthikenterprises",
-   "ubsenterprises",
-   "ayaanassociates",
-   "sriradhakrishnaservices",
-   "daassociates",
-   "srivignaharthatechnoservices"
-  ],
-  "sig": "Regards,\nChendra\nIFB Industries Ltd."
- },
  {
   "id": "guest",
   "name": "Guest",
